@@ -9,6 +9,14 @@ abstract final class Env {
     'BASE_URL',
     defaultValue: 'https://moabook.shop',
   );
+  static const supabaseUrl = String.fromEnvironment(
+    'SUPABASE_URL',
+    defaultValue: 'https://wqxjauttobcuqdpnubop.supabase.co',
+  );
+  static const supabasePublishableKey = String.fromEnvironment(
+    'SUPABASE_PUBLISHABLE_KEY',
+    defaultValue: 'sb_publishable_kaznW4bXvOb-JJ8MZA-YYw_C5b-TrWN',
+  );
   static const catalogSearchPath = String.fromEnvironment(
     'YES24_SEARCH_PATH',
     defaultValue: '/books',

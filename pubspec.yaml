@@ -2,7 +2,7 @@ name: moabook
 description: "모아북 — 독서 기록 앱 (Android + iOS 통합 Flutter 재구축)"
 publish_to: 'none'
 
-version: 2.0.27+64
+version: 2.0.28+65
 
 environment:
   sdk: ^3.12.0
@@ -27,6 +27,8 @@ dependencies:
   # 네트워크
   dio: ^5.7.0
   json_annotation: ^4.9.0
+  package_info_plus: ^10.2.2
+  uuid: ^4.5.3
 
   # 저장소
   flutter_secure_storage: ^10.3.0

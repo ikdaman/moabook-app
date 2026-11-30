@@ -10,6 +10,8 @@ abstract final class Routes {
   static const capture = '/capture';
   static const history = '/main/history';
   static const setting = '/main/setting';
+  static const feedback = '$setting/feedback';
+  static const feedbackInbox = '$setting/feedback-inbox';
   static const searchMyBook = '/main/search-my-book';
   static const _bookInfoBase = '/main/book-info';
 

@@ -11,6 +11,8 @@ import '../../features/book_search/screen/search_book_screen.dart';
 import '../../features/history/screen/history_screen.dart';
 import '../../features/home/screen/home_screen.dart';
 import '../../features/my_book_search/screen/my_book_search_screen.dart';
+import '../../features/settings/screen/feedback_inbox_screen.dart';
+import '../../features/settings/screen/feedback_screen.dart';
 import '../../features/settings/screen/settings_screen.dart';
 import '../../features/splash/screen/splash_screen.dart';
 import '../../core/env/env.dart';
@@ -60,8 +62,11 @@ final appRouter = GoRouter(
     ShellRoute(
       builder: (context, state, child) {
         final path = state.uri.path;
-        // Settings is a standalone screen in both reading UI modes.
-        if (path == Routes.setting) return child;
+        if (path == Routes.setting ||
+            path == Routes.feedback ||
+            path == Routes.feedbackInbox) {
+          return child;
+        }
         if (Env.useNewReadingUi &&
             ([Routes.home, Routes.searchBook, Routes.history].contains(path) ||
                 path.startsWith('/main/book-info/'))) {
@@ -91,6 +96,16 @@ final appRouter = GoRouter(
         GoRoute(
           path: Routes.setting,
           builder: (context, _) => const SettingsScreen(),
+          routes: [
+            GoRoute(
+              path: 'feedback',
+              builder: (context, _) => const FeedbackScreen(),
+            ),
+            GoRoute(
+              path: 'feedback-inbox',
+              builder: (context, _) => const FeedbackInboxScreen(),
+            ),
+          ],
         ),
         GoRoute(
           path: Routes.searchMyBook,

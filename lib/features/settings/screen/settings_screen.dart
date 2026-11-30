@@ -255,6 +255,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       const SizedBox(height: 8),
                       _menuItem('서비스 이용약관', () => _openUrl(_termsUrl)),
                       _menuItem('개인정보 처리방침', () => _openUrl(_privacyUrl)),
+                      _menuItem(
+                        '건의사항 보내기',
+                        _busy ? null : () => context.push(Routes.feedback),
+                      ),
+                      _menuItem(
+                        '내 건의사항',
+                        _busy ? null : () => context.push(Routes.feedbackInbox),
+                      ),
                       const SizedBox(height: 28),
                       _button(
                         _loggingOut ? '로그아웃 중…' : '로그아웃',
@@ -305,7 +313,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     ),
   );
 
-  Widget _menuItem(String label, VoidCallback onTap) => InkWell(
+  Widget _menuItem(String label, VoidCallback? onTap) => InkWell(
     onTap: onTap,
     child: Container(
       constraints: const BoxConstraints(minHeight: 52),

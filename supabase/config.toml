@@ -1,0 +1,4 @@
+project_id = "moabook"
+
+[functions.feedback]
+verify_jwt = false
