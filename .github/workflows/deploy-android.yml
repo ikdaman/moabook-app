@@ -1,6 +1,7 @@
 name: Deploy to Play Store (Internal)
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'android-v*'
@@ -30,7 +31,7 @@ jobs:
           VERSION_NAME=${PUBSPEC_VERSION%+*}
           VERSION_CODE=${PUBSPEC_VERSION#*+}
           TAG_VERSION=${GITHUB_REF#refs/tags/android-v}
-          if [ "$VERSION_NAME" != "$TAG_VERSION" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$VERSION_NAME" != "$TAG_VERSION" ]; then
             echo "::error::Tag version ($TAG_VERSION) != pubspec version ($VERSION_NAME). pubspec.yaml 을 먼저 bump 하고 동일 버전의 태그를 푸시하세요."
             exit 1
           fi
@@ -85,9 +86,6 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
-
-      - name: Run code generation
-        run: dart run build_runner build --delete-conflicting-outputs
 
       - name: Limit Gradle memory for CI runner
         # private repo 기본 러너는 RAM 7GB — 로컬용 -Xmx8G 를 그대로 쓰면
